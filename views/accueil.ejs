@@ -1,0 +1,18 @@
+<%- include('partials/entete') %>
+
+<section class="carte">
+  <h1>Espace client Cyclo'Fix</h1>
+  <p>Bienvenue sur le portail client de votre atelier de réparation de vélos à Belfort.</p>
+  <p>Créez votre compte ou connectez-vous pour gérer vos informations personnelles.</p>
+
+  <div class="actions-groupe">
+    <% if (utilisateur) { %>
+      <a href="/espace" class="bouton bouton-principal">Accéder à mon compte</a>
+    <% } else { %>
+      <a href="/connexion" class="bouton bouton-principal">Se connecter</a>
+      <a href="/inscription" class="bouton bouton-secondaire">Créer un compte</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/pied') %>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titre %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="/" class="marque">Cyclo'Fix</a>
+      <nav class="navigation" aria-label="Navigation principale">
+        <% if (utilisateur) { %>
+          <a href="/espace" class="lien-nav">Mon compte</a>
+          <form method="POST" action="/deconnexion" class="form-deconnexion-nav">
+            <button type="submit" class="bouton bouton-deconnexion">Se déconnecter</button>
+          </form>
+        <% } else { %>
+          <a href="/connexion" class="lien-nav">Se connecter</a>
+          <a href="/inscription" class="bouton bouton-principal">Créer un compte</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="conteneur contenu-principal">

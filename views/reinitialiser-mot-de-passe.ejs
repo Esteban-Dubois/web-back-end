@@ -1,0 +1,76 @@
+<%- include('partials/entete') %>
+
+<section class="carte carte-formulaire">
+  <h1>Réinitialiser le mot de passe</h1>
+  <p>Saisissez le code à 6 chiffres communiqué par l'atelier ainsi que votre nouveau mot de passe.</p>
+
+  <% if (erreurs && erreurs.length > 0) { %>
+    <div class="alerte alerte-erreur" role="alert">
+      <ul>
+        <% erreurs.forEach(function(err) { %>
+          <li><%= err %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/reinitialiser-mot-de-passe" novalidate>
+    <div class="champ">
+      <label for="email">Adresse email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= email %>"
+        autocomplete="email"
+        required
+      >
+    </div>
+
+    <div class="champ">
+      <label for="code">Code à 6 chiffres</label>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        autocomplete="one-time-code"
+        required
+      >
+    </div>
+
+    <div class="champ">
+      <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+      <input
+        type="password"
+        id="nouveauMotDePasse"
+        name="nouveauMotDePasse"
+        autocomplete="new-password"
+        required
+      >
+      <small class="aide-champ">Au moins 10 caractères, dont au moins un chiffre.</small>
+    </div>
+
+    <div class="champ">
+      <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+      <input
+        type="password"
+        id="confirmationMotDePasse"
+        name="confirmationMotDePasse"
+        autocomplete="new-password"
+        required
+      >
+    </div>
+
+    <button type="submit" class="bouton bouton-principal bouton-plein">Valider le nouveau mot de passe</button>
+  </form>
+
+  <div class="liens-secondaires">
+    <p><a href="/mot-de-passe-oublie">Demander un nouveau code</a></p>
+    <p><a href="/connexion">Retour à la connexion</a></p>
+  </div>
+</section>
+
+<%- include('partials/pied') %>

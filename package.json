@@ -1,0 +1,21 @@
+{
+  "name": "cyclofix-espace-client",
+  "version": "1.0.0",
+  "description": "Espace client pour l'atelier de réparation de vélos Cyclo'Fix à Belfort",
+  "main": "serveur.js",
+  "scripts": {
+    "start": "node serveur.js",
+    "dev": "node --watch serveur.js",
+    "db:init": "node scripts/initialiser-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "pg": "^8.13.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

@@ -1,0 +1,57 @@
+<%- include('partials/entete') %>
+
+<section class="carte carte-formulaire">
+  <h1>Changer mon mot de passe</h1>
+
+  <% if (erreurs && erreurs.length > 0) { %>
+    <div class="alerte alerte-erreur" role="alert">
+      <ul>
+        <% erreurs.forEach(function(err) { %>
+          <li><%= err %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/espace/mot-de-passe" novalidate>
+    <div class="champ">
+      <label for="motDePasseActuel">Mot de passe actuel</label>
+      <input
+        type="password"
+        id="motDePasseActuel"
+        name="motDePasseActuel"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <div class="champ">
+      <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+      <input
+        type="password"
+        id="nouveauMotDePasse"
+        name="nouveauMotDePasse"
+        autocomplete="new-password"
+        required
+      >
+      <small class="aide-champ">Au moins 10 caractères, dont au moins un chiffre.</small>
+    </div>
+
+    <div class="champ">
+      <label for="confirmationMotDePasse">Confirmer le nouveau mot de passe</label>
+      <input
+        type="password"
+        id="confirmationMotDePasse"
+        name="confirmationMotDePasse"
+        autocomplete="new-password"
+        required
+      >
+    </div>
+
+    <button type="submit" class="bouton bouton-principal bouton-plein">Enregistrer le nouveau mot de passe</button>
+  </form>
+
+  <p class="lien-bas"><a href="/espace">Retour à mon compte</a></p>
+</section>
+
+<%- include('partials/pied') %>

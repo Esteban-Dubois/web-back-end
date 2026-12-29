@@ -1,0 +1,46 @@
+<%- include('partials/entete') %>
+
+<section class="carte carte-formulaire">
+  <h1>Mot de passe oublié</h1>
+  <p>Indiquez votre adresse email pour générer un code de réinitialisation à 6 chiffres (valable 15 minutes).</p>
+
+  <% if (erreur) { %>
+    <div class="alerte alerte-erreur" role="alert">
+      <p><%= erreur %></p>
+    </div>
+  <% } %>
+
+  <% if (message) { %>
+    <div class="alerte alerte-succes" role="status">
+      <p><%= message %></p>
+      <p class="suite-action">
+        <a href="/reinitialiser-mot-de-passe?email=<%= encodeURIComponent(email) %>" class="bouton bouton-principal">
+          Saisir mon code et mon nouveau mot de passe
+        </a>
+      </p>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/mot-de-passe-oublie" novalidate>
+    <div class="champ">
+      <label for="email">Adresse email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= email %>"
+        autocomplete="email"
+        required
+      >
+    </div>
+
+    <button type="submit" class="bouton bouton-principal bouton-plein">Demander un code</button>
+  </form>
+
+  <div class="liens-secondaires">
+    <p><a href="/reinitialiser-mot-de-passe">J'ai déjà un code à 6 chiffres</a></p>
+    <p><a href="/connexion">Retour à la connexion</a></p>
+  </div>
+</section>
+
+<%- include('partials/pied') %>

@@ -1,0 +1,51 @@
+<%- include('partials/entete') %>
+
+<section class="carte carte-formulaire">
+  <h1>Se connecter</h1>
+
+  <% if (message) { %>
+    <div class="alerte alerte-succes" role="status">
+      <p><%= message %></p>
+    </div>
+  <% } %>
+
+  <% if (erreur) { %>
+    <div class="alerte alerte-erreur" role="alert">
+      <p><%= erreur %></p>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/connexion" novalidate>
+    <div class="champ">
+      <label for="email">Adresse email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= email %>"
+        autocomplete="email"
+        required
+      >
+    </div>
+
+    <div class="champ">
+      <label for="motDePasse">Mot de passe</label>
+      <input
+        type="password"
+        id="motDePasse"
+        name="motDePasse"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <button type="submit" class="bouton bouton-principal bouton-plein">Se connecter</button>
+  </form>
+
+  <div class="liens-secondaires">
+    <p><a href="/mot-de-passe-oublie">Mot de passe oublié ?</a></p>
+    <p>Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+  </div>
+</section>
+
+<%- include('partials/pied') %>

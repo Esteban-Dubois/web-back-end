@@ -1,0 +1,35 @@
+<%- include('partials/entete') %>
+
+<section class="carte">
+  <h1>Mon espace client</h1>
+
+  <% if (message) { %>
+    <div class="alerte alerte-succes" role="status">
+      <p><%= message %></p>
+    </div>
+  <% } %>
+
+  <dl class="infos-client">
+    <div class="ligne-info">
+      <dt>Prénom et nom</dt>
+      <dd><%= client.prenom %> <%= client.nom %></dd>
+    </div>
+    <div class="ligne-info">
+      <dt>Adresse email</dt>
+      <dd><%= client.email %></dd>
+    </div>
+    <div class="ligne-info">
+      <dt>Client depuis le</dt>
+      <dd><%= new Date(client.cree_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) %></dd>
+    </div>
+  </dl>
+
+  <div class="actions-groupe">
+    <a href="/espace/mot-de-passe" class="bouton bouton-principal">Changer mon mot de passe</a>
+    <form method="POST" action="/deconnexion">
+      <button type="submit" class="bouton bouton-deconnexion">Se déconnecter</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/pied') %>
